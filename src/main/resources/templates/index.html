@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Retailer Rewards System</title>
+    <style>
+        body { font-family: sans-serif; margin: 50px; line-height: 1.6; }
+        .result { background: #f4f4f4; padding: 20px; border-radius: 8px; margin-top: 20px; }
+        .error { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+<h1>Reward Points Lookup</h1>
+
+<form action="/search" method="get">
+    <input type="number" name="userId" placeholder="Enter User ID" required>
+    <button type="submit">Check Points</button>
+</form>
+
+<div th:if="${error}" class="error">
+    <p th:text="${error}"></p>
+</div>
+
+<div th:if="${rewards}" class="result">
+    <h2>Results for User ID: <span th:text="${rewards.userId}"></span></h2>
+    <h3>Monthly Rewards:</h3>
+    <ul>
+        <li th:each="entry : ${rewards.monthlyPoints}">
+            <span th:text="${entry.key}">Month</span>:
+            <span th:text="${entry.value}">0</span> points
+        </li>
+    </ul>
+    <h3>Total Points: <span th:text="${rewards.totalPoints}"></span></h3>
+</div>
+</body>
+</html>
